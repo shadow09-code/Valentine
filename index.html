@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Valentine Week 2026 interactive love experience with music, games, daily cards, and secret memories." />
+  <title>Valentine Week 2026 ❤️</title>
+
+  <!-- CHANGE FONTS HERE -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-light: linear-gradient(135deg, #ffd6e8, #fff0f6);
+      --bg-dark: linear-gradient(135deg, #0b0b14, #1a1a2e);
+      --card-light: rgba(255,255,255,0.85);
+      --card-dark: rgba(20,20,30,0.9);
+      --text-light: #3b0a24;
+      --text-dark: #f5f5f5;
+      --accent-light: #ff4d88;
+      --accent-dark: #b00020;
+      --blur: blur(10px);
+      --transition: all 0.4s ease;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-light);
+      color: var(--text-light);
+      transition: var(--transition);
+      overflow-x: hidden;
+    }
+
+    body.dark {
+      background: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px 20px;
+      position: relative;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .sub {
+      font-size: 1rem;
+      opacity: 0.85;
+    }
+
+    .toggle-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: transparent;
+      border: 2px solid currentColor;
+      border-radius: 20px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    body.dark .toggle-btn {
+      color: white;
+      border-color: white;
+    }
+
+    .countdown {
+      margin-top: 15px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    main {
+      padding: 20px;
+      max-width: 1100px;
+      margin: auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ================== BACKGROUND HEART PARTICLES ================== */
+    canvas#hearts {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ================== MUSIC PLAYER ================== */
+    .music-player {
+      background: var(--card-light);
+      border-radius: 20px;
+      padding: 15px;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: var(--transition);
+      position: relative;
+      z-index: 2;
+    }
+
+    body.dark .music-player {
+      background: var(--card-dark);
+    }
+
+    .music-controls button {
+      background: var(--accent-light);
+      border: none;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    body.dark .music-controls button {
+      background: var(--accent-dark);
+    }
+
+    .music-controls button:hover {
+      transform: scale(1.1);
+    }
+
+    .music-info {
+      flex: 1;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* ================== TIMELINE ================== */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .day-card {
+      background: var(--card-light);
+      border-radius: 20px;
+      padding: 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      animation: unlockPop 0.6s ease;
+    }
+
+    body.dark .day-card {
+      background: var(--card-dark);
+    }
+
+    .day-card.locked {
+      filter: blur(4px);
+      pointer-events: none;
+      animation: lockShake 0.6s ease;
+    }
+
+    .day-card.locked::after {
+      content: "🔒";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      background: rgba(0,0,0,0.2);
+    }
+
+    .day-card img {
+      width: 100%;
+      border-radius: 14px;
+      margin-bottom: 10px;
+    }
+
+    .day-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .day-sub {
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+
+    body.dark .day-sub {
+      opacity: 0.7;
+    }
+
+    /* ================== LOVE CARDS ================== */
+    .love-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .love-card {
+      background: var(--card-light);
+      border-radius: 50%;
+      aspect-ratio: 1/1;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      filter: blur(8px);
+      animation: lockShake 0.6s ease;
+    }
+
+    body.dark .love-card {
+      background: black;
+    }
+
+    .love-card.unlocked {
+      filter: blur(0);
+      animation: unlockPop 0.6s ease;
+    }
+
+    .love-card img {
+      width: 100%;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+
+    .love-card::after {
+      content: "🔒";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      background: rgba(0,0,0,0.2);
+    }
+
+    .love-card.unlocked::after {
+      content: "";
+      background: none;
+    }
+
+    /* ================== GAMES ================== */
+    .games {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .game-card {
+      background: var(--card-light);
+      border-radius: 20px;
+      padding: 20px;
+      transition: var(--transition);
+    }
+
+    body.dark .game-card {
+      background: var(--card-dark);
+    }
+
+    .game-card h3 {
+      margin-top: 0;
+    }
+
+    .game-card input, .game-card button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 0.95rem;
+    }
+
+    .game-card button {
+      background: var(--accent-light);
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    body.dark .game-card button {
+      background: var(--accent-dark);
+    }
+
+    .result {
+      margin-top: 10px;
+      font-weight: 600;
+      min-height: 20px;
+    }
+
+    /* ================== MODAL ================== */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: var(--card-light);
+      color: var(--text-light);
+      border-radius: 20px;
+      max-width: 600px;
+      width: 100%;
+      padding: 20px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    body.dark .modal-content {
+      background: var(--card-dark);
+      color: var(--text-dark);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* ================== HIDDEN CARD ================== */
+    .hidden-card {
+      text-align: center;
+    }
+
+    .hidden-card audio {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    /* ================== SLIDESHOW ================== */
+    .slideshow {
+      position: relative;
+      width: 100%;
+      max-height: 300px;
+      overflow: hidden;
+      border-radius: 15px;
+      margin-bottom: 10px;
+    }
+
+    .slideshow img {
+      width: 100%;
+      display: none;
+      border-radius: 15px;
+    }
+
+    .slideshow img.active {
+      display: block;
+    }
+
+    .slide-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.4);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .slide-btn.prev {
+      left: 10px;
+    }
+
+    .slide-btn.next {
+      right: 10px;
+    }
+
+    /* ================== CONFETTI ================== */
+    canvas#confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    /* ================== FOOTER ================== */
+    footer {
+      text-align: center;
+      padding: 30px 20px 20px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ================== ANIMATIONS ================== */
+    @keyframes unlockPop {
+      0% { transform: scale(0.7); opacity: 0; }
+      60% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes lockShake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+
+  </style>
+</head>
+<body>
+
+  <canvas id="hearts"></canvas>
+  <canvas id="confetti"></canvas>
+
+  <header>
+    <button class="toggle-btn" id="modeToggle">Dark Mode</button>
+    <h1 id="titleText">Celebrate Love — Valentine Week 2026</h1>
+    <div class="sub" id="subtitleText">7 Days. 7 Expressions of Love.</div>
+    <div class="countdown" id="countdown"></div>
+  </header>
+
+  <main>
+
+    <!-- ================= MUSIC PLAYER ================= -->
+    <section class="music-player">
+      <div class="music-controls">
+        <button id="prevBtn">⏮</button>
+        <button id="playBtn">▶</button>
+        <button id="nextBtn">⏭</button>
+      </div>
+      <div class="music-info" id="musicInfo">Now Playing: Romantic Light Theme</div>
+      <audio id="audioPlayer"></audio>
+    </section>
+
+    <!-- ================= TIMELINE ================= -->
+    <section>
+      <h2>Valentine Week Timeline</h2>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <!-- ================= LOVE CARDS ================= -->
+    <section>
+      <h2>Daily Love Cards</h2>
+      <div class="love-cards" id="loveCards"></div>
+    </section>
+
+    <!-- ================= GAMES ================= -->
+    <section>
+      <h2>Love Games</h2>
+      <div class="games">
+
+        <!-- Love Compatibility -->
+        <div class="game-card">
+          <h3>❤️ Love Compatibility</h3>
+          <input type="text" id="name1" placeholder="Your Name" />
+          <input type="text" id="name2" placeholder="Her Name" />
+          <button id="checkLoveBtn">Check Compatibility</button>
+          <div class="result" id="loveResult"></div>
+          <div style="font-size:1.5rem;cursor:pointer;margin-top:10px;" id="heartUnlock">💖</div>
+        </div>
+
+        <!-- Truth or Dare -->
+        <div class="game-card">
+          <h3>🔥 Truth or Dare</h3>
+          <button id="truthBtn">Truth</button>
+          <button id="dareBtn">Dare</button>
+          <div class="result" id="todResult"></div>
+        </div>
+
+        <!-- Love Story Generator -->
+        <div class="game-card">
+          <h3>📖 Love Story Generator</h3>
+          <input type="text" id="storyName1" placeholder="Your Name" />
+          <input type="text" id="storyName2" placeholder="Her Name" />
+          <button id="storyBtn">Generate Story</button>
+          <div class="result" id="storyResult"></div>
+        </div>
+
+        <!-- Memory Game -->
+        <div class="game-card">
+          <h3>🧠 Memory Game</h3>
+          <button id="startMemoryBtn">Start Memory Game</button>
+          <div class="result" id="memoryResult"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Made with ❤️ — A private love universe
+  </footer>
+
+  <!-- ================= MODAL ================= -->
+  <div class="modal" id="modal">
+    <div class="modal-content" id="modalContent">
+      <div class="modal-close" id="modalClose">×</div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =================== CONFIGURATION =================== */
+
+    const lightPassword = "lightlove123";
+    const darkPassword = "darkdesire456";
+
+    const hiddenCardLight = {
+      images: ["images/light1.jpg", "images/light2.jpg", "images/light3.jpg"],
+      letter: "My love, you are my calm, my warmth, my forever.",
+      phrase: "Soft hearts, slow love.",
+      voice: "audio/light-voice.mp3"
+    };
+
+    const hiddenCardDark = {
+      images: ["images/dark1.jpg", "images/dark2.jpg", "images/dark3.jpg"],
+      letter: "You are my danger, my obsession, my destiny.",
+      phrase: "Desire never sleeps.",
+      voice: "audio/dark-voice.mp3"
+    };
+
+    const musicTracksLight = [
+      { title: "Romantic Light Theme", src: "audio/light-theme.mp3" },
+      { title: "Soft Piano Love", src: "audio/light-piano.mp3" },
+      { title: "Gentle Voice Love", src: "audio/light-voice-track.mp3" }
+    ];
+
+    const musicTracksDark = [
+      { title: "Dark Romance Theme", src: "audio/dark-theme.mp3" },
+      { title: "Haunting Whisper", src: "audio/dark-whisper.mp3" },
+      { title: "Forbidden Desire", src: "audio/dark-voice-track.mp3" }
+    ];
+
+    const timelineLight = [
+      { day: "Day 1", title: "Rose Day", phrase: "Love begins softly.", image: "images/rose.jpg" },
+      { day: "Day 2", title: "Propose Day", phrase: "Brave hearts speak.", image: "images/propose.jpg" },
+      { day: "Day 3", title: "Chocolate Day", phrase: "Sweet moments linger.", image: "images/chocolate.jpg" },
+      { day: "Day 4", title: "Teddy Day", phrase: "Comfort in every hug.", image: "images/teddy.jpg" },
+      { day: "Day 5", title: "Promise Day", phrase: "Trust is everything.", image: "images/promise.jpg" },
+      { day: "Day 6", title: "Hug Day", phrase: "Hold me close.", image: "images/hug.jpg" },
+      { day: "Day 7", title: "Kiss Day", phrase: "One kiss, forever.", image: "images/kiss.jpg" },
+      { day: "Final", title: "Valentine’s Day", phrase: "Love in full bloom.", image: "images/valentine.jpg" }
+    ];
+
+    const timelineDark = [
+      { day: "🖤 Day 1", title: "The Encounter", phrase: "Danger feels like fate.", image: "images/dark1.jpg" },
+      { day: "🖤 Day 2", title: "The Pull", phrase: "Obsession awakens.", image: "images/dark2.jpg" },
+      { day: "🖤 Day 3", title: "The Secret", phrase: "Truth cuts deep.", image: "images/dark3.jpg" },
+      { day: "🖤 Day 4", title: "The Power Shift", phrase: "Control changes everything.", image: "images/dark4.jpg" },
+      { day: "🖤 Day 5", title: "The Disappearance", phrase: "Silence screams.", image: "images/dark5.jpg" },
+      { day: "🖤 Day 6", title: "The Mirror", phrase: "Face your darkness.", image: "images/dark6.jpg" },
+      { day: "🖤 Day 7", title: "The Bond", phrase: "Fate binds us.", image: "images/dark7.jpg" }
+    ];
+
+    /* =================== STATE =================== */
+
+    let isDark = false;
+    let currentTrackIndex = 0;
+    let audioPlayer = document.getElementById("audioPlayer");
+
+    /* =================== COUNTDOWN =================== */
+
+    function updateCountdown() {
+      const target = new Date("February 14, 2026 00:00:00").getTime();
+      const now = new Date().getTime();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdown").textContent = "💘 Valentine’s Day is here!";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("countdown").textContent =
+        `Countdown to Valentine’s Day: ${days}d ${hours}h ${mins}m ${secs}s`;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    /* =================== MODE TOGGLE =================== */
+
+    const modeToggle = document.getElementById("modeToggle");
+    const titleText = document.getElementById("titleText");
+    const subtitleText = document.getElementById("subtitleText");
+
+    modeToggle.addEventListener("click", () => {
+      isDark = !isDark;
+      document.body.classList.toggle("dark", isDark);
+      modeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
+      updateThemeText();
+      loadTimeline();
+      loadLoveCards();
+      loadMusic();
+      startHearts();
+    });
+
+    function updateThemeText() {
+      if (!isDark) {
+        titleText.textContent = "Celebrate Love — Valentine Week 2026";
+        subtitleText.textContent = "A gentle, hopeful journey of hearts.";
+      } else {
+        titleText.textContent = "A Dangerous Love — Valentine Week 2026";
+        subtitleText.textContent = "Desire, obsession, and fate entwined.";
+      }
+    }
+
+    /* =================== MUSIC PLAYER =================== */
+
+    const playBtn = document.getElementById("playBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const musicInfo = document.getElementById("musicInfo");
+
+    playBtn.addEventListener("click", () => {
+      if (audioPlayer.paused) {
+        audioPlayer.play();
+        playBtn.textContent = "⏸";
+      } else {
+        audioPlayer.pause();
+        playBtn.textContent = "▶";
+      }
+    });
+
+    prevBtn.addEventListener("click", () => {
+      currentTrackIndex--;
+      if (currentTrackIndex < 0) currentTrackIndex = getCurrentPlaylist().length - 1;
+      loadMusic();
+      audioPlayer.play();
+      playBtn.textContent = "⏸";
+    });
+
+    nextBtn.addEventListener("click", () => {
+      currentTrackIndex++;
+      if (currentTrackIndex >= getCurrentPlaylist().length) currentTrackIndex = 0;
+      loadMusic();
+      audioPlayer.play();
+      playBtn.textContent = "⏸";
+    });
+
+    audioPlayer.addEventListener("ended", () => {
+      nextBtn.click();
+    });
+
+    function getCurrentPlaylist() {
+      return isDark ? musicTracksDark : musicTracksLight;
+    }
+
+    function loadMusic() {
+      const playlist = getCurrentPlaylist();
+      const track = playlist[currentTrackIndex];
+      audioPlayer.src = track.src;
+      musicInfo.textContent = "Now Playing: " + track.title;
+      playBtn.textContent = "▶";
+    }
+
+    loadMusic();
+
+    /* =================== TIMELINE =================== */
+
+    const timelineContainer = document.getElementById("timeline");
+
+    function loadTimeline() {
+      timelineContainer.innerHTML = "";
+      const today = new Date();
+      const startDate = new Date("February 7, 2026");
+
+      const data = isDark ? timelineDark : timelineLight;
+
+      data.forEach((item, index) => {
+        const unlockDate = new Date(startDate);
+        unlockDate.setDate(startDate.getDate() + index);
+
+        const isUnlocked = today >= unlockDate;
+
+        const card = document.createElement("div");
+        card.className = "day-card" + (isUnlocked ? "" : " locked");
+
+        card.innerHTML = `
+          <img src="${item.image}" alt="${item.title}" />
+          <div class="day-title">${item.day} — ${item.title}</div>
+          <div class="day-sub">${item.phrase}</div>
+        `;
+
+        if (isUnlocked) {
+          card.addEventListener("click", () => {
+            showModal(item.title, item.phrase);
+          });
+        }
+
+        timelineContainer.appendChild(card);
+      });
+    }
+
+    /* =================== LOVE CARDS =================== */
+
+    const loveCardsContainer = document.getElementById("loveCards");
+
+    function loadLoveCards() {
+      loveCardsContainer.innerHTML = "";
+      const today = new Date();
+      const startDate = new Date("February 7, 2026");
+
+      for (let i = 0; i < 8; i++) {
+        const unlockDate = new Date(startDate);
+        unlockDate.setDate(startDate.getDate() + i);
+
+        const isUnlocked = today >= unlockDate;
+
+        const card = document.createElement("div");
+        card.className = "love-card" + (isUnlocked ? " unlocked" : "");
+
+        card.innerHTML = `
+          <img src="${isDark ? "images/dark-heart.jpg" : "images/light-heart.jpg"}" alt="Love Card" />
+          <div>${isDark ? "Sinful Love" : "Pure Love"}</div>
+        `;
+
+        if (isUnlocked) {
+          card.addEventListener("click", () => {
+            showModal("Love Card", isDark
+              ? "A sinful whisper of obsession and desire."
+              : "A gentle note of affection and warmth."
+            );
+          });
+        }
+
+        loveCardsContainer.appendChild(card);
+      }
+    }
+
+    /* =================== MODAL =================== */
+
+    const modal = document.getElementById("modal");
+    const modalContent = document.getElementById("modalBody");
+    const modalClose = document.getElementById("modalClose");
+
+    function showModal(title, content) {
+      modalContent.innerHTML = `<h3>${title}</h3><p>${content}</p>`;
+      modal.style.display = "flex";
+    }
+
+    modalClose.addEventListener("click", () => {
+      modal.style.display = "none";
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.style.display = "none";
+    });
+
+    /* =================== GAMES =================== */
+
+    // Love Compatibility
+    const name1Input = document.getElementById("name1");
+    const name2Input = document.getElementById("name2");
+    const loveResult = document.getElementById("loveResult");
+    const checkLoveBtn = document.getElementById("checkLoveBtn");
+    const heartUnlock = document.getElementById("heartUnlock");
+
+    checkLoveBtn.addEventListener("click", () => {
+      const n1 = name1Input.value.trim().toLowerCase();
+      const n2 = name2Input.value.trim().toLowerCase();
+
+      if (!n1 || !n2) {
+        loveResult.textContent = "Please enter both names.";
+        return;
+      }
+
+      if ((n1 === "daiwik" && n2 === "siddhi") || (n1 === "siddhi" && n2 === "daiwik")) {
+        loveResult.textContent = "💯% — A once-in-a-lifetime love.";
+      } else {
+        const percent = Math.floor(Math.random() * 20) + 1;
+        loveResult.textContent = percent + "% — A gentle spark.";
+      }
+    });
+
+    heartUnlock.addEventListener("click", () => {
+      openHiddenCard();
+    });
+
+    // Truth or Dare
+    const truths = [
+      "What is your deepest romantic fantasy?",
+      "Who was your first love?",
+      "What scares you most in love?",
+      "Have you ever fallen for someone unexpectedly?"
+    ];
+
+    const dares = [
+      "Send a sweet message to someone you love.",
+      "Write a love note to yourself.",
+      "Listen to a romantic song and close your eyes.",
+      "Smile for 10 seconds without stopping."
+    ];
+
+    document.getElementById("truthBtn").addEventListener("click", () => {
+      document.getElementById("todResult").textContent = truths[Math.floor(Math.random() * truths.length)];
+    });
+
+    document.getElementById("dareBtn").addEventListener("click", () => {
+      document.getElementById("todResult").textContent = dares[Math.floor(Math.random() * dares.length)];
+    });
+
+    // Love Story Generator
+    document.getElementById("storyBtn").addEventListener("click", () => {
+      const n1 = document.getElementById("storyName1").value || "You";
+      const n2 = document.getElementById("storyName2").value || "Your love";
+
+      const stories = [
+        `${n1} and ${n2} met by chance, but love had been waiting forever.`,
+        `Every time ${n1} looked at ${n2}, the world faded into a dream.`,
+        `${n1} never believed in fate — until ${n2} walked into their life.`,
+        `In a quiet moment, ${n1} realized ${n2} was home.`
+      ];
+
+      document.getElementById("storyResult").textContent =
+        stories[Math.floor(Math.random() * stories.length)];
+    });
+
+    // Memory Game (simple text version)
+    document.getElementById("startMemoryBtn").addEventListener("click", () => {
+      const words = ["Love", "Heart", "Promise", "Kiss", "Hug"];
+      const shuffled = words.sort(() => 0.5 - Math.random());
+      document.getElementById("memoryResult").textContent =
+        "Remember this order: " + shuffled.join(", ");
+      setTimeout(() => {
+        document.getElementById("memoryResult").textContent =
+          "Now try to recall the order in your mind 💭";
+      }, 4000);
+    });
+
+    /* =================== HIDDEN CARD =================== */
+
+    function openHiddenCard() {
+      const password = prompt("Enter the secret password:");
+
+      if (!password) return;
+
+      if (!isDark && password === lightPassword) {
+        showHiddenCard(hiddenCardLight, "Light Mode Secret Card");
+      } else if (isDark && password === darkPassword) {
+        showHiddenCard(hiddenCardDark, "Dark Mode Secret Card");
+      } else {
+        alert("Wrong password 💔");
+      }
+    }
+
+    function showHiddenCard(data, title) {
+      let imagesHtml = data.images.map((src, i) => `
+        <img src="${src}" class="${i === 0 ? "active" : ""}" />
+      `).join("");
+
+      modalContent.innerHTML = `
+        <h3>${title}</h3>
+        <div class="hidden-card">
+          <div class="slideshow" id="slideshow">
+            ${imagesHtml}
+            <button class="slide-btn prev" onclick="prevSlide()">❮</button>
+            <button class="slide-btn next" onclick="nextSlide()">❯</button>
+          </div>
+          <p><strong>Letter:</strong> ${data.letter}</p>
+          <p><em>${data.phrase}</em></p>
+          <audio controls src="${data.voice}"></audio>
+        </div>
+      `;
+      modal.style.display = "flex";
+      currentSlideIndex = 0;
+    }
+
+    /* =================== SLIDESHOW LOGIC =================== */
+
+    let currentSlideIndex = 0;
+
+    function showSlide(index) {
+      const slides = document.querySelectorAll(".slideshow img");
+      slides.forEach(slide => slide.classList.remove("active"));
+      if (slides[index]) slides[index].classList.add("active");
+    }
+
+    function nextSlide() {
+      const slides = document.querySelectorAll(".slideshow img");
+      currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+      showSlide(currentSlideIndex);
+    }
+
+    function prevSlide() {
+      const slides = document.querySelectorAll(".slideshow img");
+      currentSlideIndex = (currentSlideIndex - 1 + slides.length) % slides.length;
+      showSlide(currentSlideIndex);
+    }
+
+    window.nextSlide = nextSlide;
+    window.prevSlide = prevSlide;
+
+    /* =================== CONFETTI =================== */
+
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const pieces = [];
+      const count = 150;
+
+      for (let i = 0; i < count; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 6 + 4,
+          color: `hsl(${Math.random() * 360}, 70%, 60%)`,
+          speed: Math.random() * 3 + 2,
+          tilt: Math.random() * 10 - 10
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        });
+      }
+
+      function update() {
+        pieces.forEach(p => {
+          p.y += p.speed;
+          p.x += Math.sin(p.tilt) * 2;
+          if (p.y > canvas.height) p.y = -10;
+        });
+      }
+
+      function animate() {
+        draw();
+        update();
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+      setTimeout(() => ctx.clearRect(0, 0, canvas.width, canvas.height), 8000);
+    }
+
+    /* =================== HEART PARTICLES =================== */
+
+    const heartCanvas = document.getElementById("hearts");
+    const hctx = heartCanvas.getContext("2d");
+    heartCanvas.width = window.innerWidth;
+    heartCanvas.height = window.innerHeight;
+
+    let hearts = [];
+
+    function createHearts() {
+      hearts = [];
+      for (let i = 0; i < 40; i++) {
+        hearts.push({
+          x: Math.random() * heartCanvas.width,
+          y: Math.random() * heartCanvas.height,
+          size: Math.random() * 10 + 10,
+          speed: Math.random() * 0.5 + 0.2,
+          opacity: Math.random() * 0.5 + 0.3
+        });
+      }
+    }
+
+    function drawHeart(x, y, size, color, opacity) {
+      hctx.save();
+      hctx.translate(x, y);
+      hctx.scale(size / 50, size / 50);
+      hctx.beginPath();
+      hctx.moveTo(25, 40);
+      hctx.bezierCurveTo(25, 37, 20, 25, 0, 25);
+      hctx.bezierCurveTo(-30, 25, -30, 62.5, -30, 62.5);
+      hctx.bezierCurveTo(-30, 80, -10, 102, 25, 120);
+      hctx.bezierCurveTo(60, 102, 80, 80, 80, 62.5);
+      hctx.bezierCurveTo(80, 62.5, 80, 25, 50, 25);
+      hctx.bezierCurveTo(35, 25, 25, 37, 25, 40);
+      hctx.closePath();
+      hctx.globalAlpha = opacity;
+      hctx.fillStyle = color;
+      hctx.fill();
+      hctx.restore();
+    }
+
+    function animateHearts() {
+      hctx.clearRect(0, 0, heartCanvas.width, heartCanvas.height);
+      hearts.forEach(h => {
+        h.y -= h.speed;
+        if (h.y < -50) h.y = heartCanvas.height + 50;
+        drawHeart(h.x, h.y, h.size, isDark ? "black" : "#ff6f91", h.opacity);
+      });
+      requestAnimationFrame(animateHearts);
+    }
+
+    function startHearts() {
+      createHearts();
+    }
+
+    /* =================== INIT =================== */
+
+    updateThemeText();
+    loadTimeline();
+    loadLoveCards();
+    loadMusic();
+    startHearts();
+    animateHearts();
+
+    // Confetti when final day unlocks
+    const finalDate = new Date("February 14, 2026");
+    if (new Date() >= finalDate) {
+      launchConfetti();
+    }
+
+  </script>
+
+</body>
+</html>
